@@ -367,7 +367,7 @@ let DL=null;try{if(window.claude&&window.claude.use)window.claude.use('downloads
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}
 let busy=false;
 /* móvil = pantalla táctil + navegador capaz de compartir archivos */
-const isMobile=(matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad|iPod/i.test(navigator.userAgent))&&!!navigator.share;
+const isMobile=matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 const SHARE_TITLE='Descubre tu año de wellworking';
 async function getBlob(){return blobs[selCard]||await new Promise(r=>cards[selCard].toBlob(r,'image/png'))}
 async function download(blob){
@@ -387,8 +387,8 @@ async function share(){
  if(busy||!cards.length)return;busy=true;
  try{
   const blob=await getBlob();
-  /* 1) menú de compartir del sistema (móvil y navegadores de escritorio que lo tienen): tarjeta + texto con enlace */
-  if(navigator.share){
+  /* 1) móvil: menú de compartir del teléfono (tarjeta + texto con enlace) */
+  if(isMobile&&navigator.share){
    try{
     const file=new File([blob],FILENAME,{type:'image/png'});
     if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],text:SHARE_TITLE+' '+SHARE_URL});
@@ -396,9 +396,9 @@ async function share(){
     return}
    catch(e){if(e&&e.name==='AbortError')return}
   }
-  /* 2) dentro de la app de Claude: abre la hoja de compartir/guardar del sistema con la imagen */
-  if(DL){try{await DL.save({filename:FILENAME,data:blob});return}catch(e){if(e&&e.code==='declined')return}}
-  /* 3) navegadores sin menú de compartir: panel con WhatsApp, LinkedIn, Facebook, copiar y descargar */
+  /* 2) móvil dentro de la app de Claude: hoja de compartir/guardar con la imagen */
+  if(isMobile&&DL){try{await DL.save({filename:FILENAME,data:blob});return}catch(e){if(e&&e.code==='declined')return}}
+  /* 3) ordenador (o móvil sin menú): panel con WhatsApp, LinkedIn, Facebook, copiar y descargar */
   panel.classList.add('open');
  }finally{busy=false}
 }
