@@ -1,0 +1,4 @@
+# Microsite de felicitación: no se indexa en buscadores, pero los robots de vista previa
+# (WhatsApp, LinkedIn, etc.) pueden leer la página y la imagen.
+User-agent: *
+Disallow:
