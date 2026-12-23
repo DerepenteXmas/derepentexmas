@@ -35,7 +35,7 @@
   var AUDIO = { src: null, volume: 0.6, fadeOutMs: 1800 }; // sin música aprobada
 
   var IMG = 'assets/images/';
-  var VER = '?v=12';   // versión de publicación de las imágenes: debe coincidir con el ?v= de index.html y styles.css
+  var VER = '?v=15';   // versión de publicación de las imágenes: debe coincidir con el ?v= de index.html y styles.css
 
   /* ---------- helpers de plantilla ---------- */
   // Línea con máscara: el texto sube dentro de su línea.
@@ -55,7 +55,7 @@
   var ART = window.UNWRAPPED_ART || { nm: {}, pix: {} };
   function naming(cls, d) {
     return '<span class="wrapped ' + cls + '" data-m="brush" style="--d:' + d + 'ms">' +
-      '<svg class="naming-svg" viewBox="23.6 28.3 251.3 144.1" fill="currentColor" aria-hidden="true" focusable="false">' + ART.nm.the + ART.nm.wr + '</svg></span>';
+      '<svg class="naming-svg" viewBox="23.6 28.3 251.3 144.1" width="251.3" height="144.1" fill="currentColor" aria-hidden="true" focusable="false">' + ART.nm.the + ART.nm.wr + '</svg></span>';
   }
   // Palabra pixel (SVG de puntos, sin recortes).
   function pix(word, cls, m, d) {

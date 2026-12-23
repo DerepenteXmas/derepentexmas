@@ -4,8 +4,8 @@
    logotipo oficial, el punto como firma, Neue Montreal).
    Unidad --u = 1 % del ancho de la story (container queries), con fallback. */
 
-@font-face{font-family:"Neue Montreal";src:url("../fonts/NeueMontreal-Regular.woff2?v=12") format("woff2");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"Neue Montreal";src:url("../fonts/NeueMontreal-Bold.woff2?v=12") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Neue Montreal";src:url("../fonts/NeueMontreal-Regular.woff2?v=15") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Neue Montreal";src:url("../fonts/NeueMontreal-Bold.woff2?v=15") format("woff2");font-weight:700;font-style:normal;font-display:swap}
 
 :root{
   --navy:#151D2D; --orange:#FF553C;
@@ -95,7 +95,6 @@ b{font-weight:700}
 /* pixel: SVG de puntos (sin recortes); la palabra se escribe con el barrido por pasos de la v3 */
 .pix{display:inline-block;line-height:0;color:var(--ink)}
 .pix svg{display:block;height:100%;width:auto;overflow:visible}
-.wrapped,.pix{-webkit-backface-visibility:hidden;backface-visibility:hidden;transform:translateZ(0)}
 .pix-dot{fill:var(--dot)}
 .pixw{height:.85em;vertical-align:-.1em;color:var(--dot)}
 
@@ -123,7 +122,7 @@ b{font-weight:700}
    devuelven la cifra a su posición óptica. Relleno y contorno comparten caja y solo se desplaza el contorno. */
 .zero{position:relative;display:block;flex:none;font-weight:700;font-size:clamp(140px, calc(44 * var(--u)), 280px);line-height:1;font-variant-numeric:tabular-nums;margin:-.2em 0 -.12em -.1em;transform-origin:50% 100%}
 .zero-g{display:block;line-height:1.16;padding:0 .1em;letter-spacing:-.04em;white-space:nowrap}
-.zero-f{position:relative;color:transparent;background:url("../images/tex.webp?v=12") 50% 50%/cover var(--orange);-webkit-background-clip:text;background-clip:text}
+.zero-f{position:relative;color:transparent;background:url("../images/tex.webp?v=15") 50% 50%/cover var(--orange);-webkit-background-clip:text;background-clip:text}
 .zero-k{position:absolute;left:0;top:0;color:transparent;-webkit-text-stroke:.016em var(--ink);transform:translate(.05em,-.035em)}
 @supports not ((-webkit-background-clip:text) or (background-clip:text)){.zero-f{color:var(--orange);background:none}}
 .zero.done .zero-f{animation:zero-pop .5s var(--spring)}
@@ -297,7 +296,7 @@ b{font-weight:700}
 [data-m="pop"]{--a:m-pop;--t:.65s;--e:var(--spring)}
 [data-m="wipe"]{--a:m-wipe;--t:.9s;--e:var(--ease-io)}
 [data-m="wipeD"]{--a:m-wipeD;--t:.9s;--e:var(--ease-io)}
-[data-m="pix"]{--a:m-wipe;--t:.9s;--e:steps(11,end)}
+[data-m="pix"]{--a:m-pixwipe;--t:.9s;--e:steps(11,end)}
 [data-m="stamp"]{--a:m-stamp;--t:.5s;--e:var(--spring)}
 [data-m="dot"]{--a:m-dot;--t:.55s;--e:var(--spring)}
 [data-m="bounce"]{--a:m-bounce;--t:1.15s;--e:linear}
@@ -336,6 +335,8 @@ b{font-weight:700}
 @keyframes m-down{from{opacity:0;transform:translateY(-.6em)}to{opacity:1;transform:none}}
 @keyframes m-pop{0%{opacity:0;transform:scale(.4) rotate(-8deg)}60%{opacity:1}100%{opacity:1;transform:none}}
 @keyframes m-wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+/* palabras pixel: el recorte final deja margen para que Safari no corte la última letra */
+@keyframes m-pixwipe{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% -25% -20% 0)}}
 /* el pincel escribe de izquierda a derecha; la máscara termina más allá de la caja: nunca recorta el dibujo */
 @keyframes m-brush{from{opacity:.001;clip-path:inset(-15% 100% -15% -15%)}8%{opacity:1}to{opacity:1;clip-path:inset(-15% -15% -15% -15%)}}
 @keyframes m-peek{from{opacity:0;transform:translateX(55%)}to{opacity:1;transform:none}}
